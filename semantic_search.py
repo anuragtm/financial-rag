@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from sentence_transformers import SentenceTransformer
 
 import numpy as np
 
@@ -19,3 +20,18 @@ if len(chunks) != embeddings.shape[0]:
 
 print("Chunks loaded:", len(chunks))
 print("Embeddings loaded:", embeddings.shape)
+
+model = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cpu")
+question = input("Enter a question: ").strip()
+if not question:
+    raise ValueError("Please enter a question.")
+
+query_instruction = "Represent this sentence for searching relevant passages: "
+
+question_embedding = model.encode(
+    query_instruction + question,
+    normalize_embeddings=True,
+)
+
+print("Question:", question)
+print("Question embedding shape:", question_embedding.shape)
