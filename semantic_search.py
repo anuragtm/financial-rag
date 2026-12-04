@@ -35,3 +35,10 @@ question_embedding = model.encode(
 
 print("Question:", question)
 print("Question embedding shape:", question_embedding.shape)
+
+#comparing qstion with all 304 chunk vectors
+
+scores = embeddings @ question_embedding
+print("Number of similarity scores:", len(scores))
+print("First 5 scores:", scores[:5])
+
