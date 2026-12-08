@@ -1,3 +1,5 @@
+##practice file ro understand embeddings and similarity
+
 from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer(

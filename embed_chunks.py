@@ -5,13 +5,13 @@ from pathlib import Path
 import numpy as np
 
 project_folder = Path(__file__).resolve().parent
-chunks_path = project_folder / "data" / "processed" / "visa_2025_chunks.json"
+chunks_path = project_folder / "data" / "processed" / "visa_2025_chunks.json" #chunkpath to point to the saved JSOn file
 
 with chunks_path.open("r", encoding="utf-8") as file:
-    chunks = json.load(file)
+    chunks = json.load(file) #load 304 complete chunk records
 
 texts = [chunk["text"] for chunk in chunks]
-## texts means go through every chunk, take its text, and collect those texts into a list.
+## here texts means go through every chunk, take its text, and collect those texts into a list.
 
 print("Chunks loaded:", len(chunks))
 print("Texts ready for embedding:", len(texts))    
@@ -27,6 +27,7 @@ embeddings = model.encode(
     normalize_embeddings = True,
     show_progress_bar = True,
 )
+###Generates one embedding per text. The filenames and page numbers stay in chunks so we can connect search results back to their sources.
 print("Embeddings shape:", embeddings.shape)
 
 #saving embeddings to a file so our search script can load them later

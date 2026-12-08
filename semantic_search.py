@@ -42,3 +42,20 @@ scores = embeddings @ question_embedding
 print("Number of similarity scores:", len(scores))
 print("First 5 scores:", scores[:5])
 
+
+
+#next: rank scores and diplay 5 most similar chunks
+top_indices = np.argsort(-scores)[:5]
+
+print("\nTop 5 semantic search results:")
+
+for rank, index in enumerate(top_indices, start=1):
+    chunk = chunks[index]
+
+    print(
+        f"\nRank: {rank} | Chunk: {chunk['chunk_id']} "
+        f"| Score: {float(scores[index]):.4f}"
+    )
+    print("Source:", chunk["source_file"])
+    print("PDF page:", chunk["pdf_page"])
+    print(chunk["text"])
