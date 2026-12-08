@@ -137,3 +137,16 @@ Other supporting pages may exist outside the inspected results.
 - The resulting embedding array has a shape of (2, 384), representing two sentences with 384 dimensions each.
 - The original sentence order is preserved in the resulting embeddings.
 - This was a small test to verify embedding generation before processing all 304 chunks.
+
+## Initial semantic search result
+
+- Question: What was Visa's net income in fiscal 2025?
+- Method: BGE small English v1.5, normalized embeddings,
+  query retrieval instruction, cosine similarity over 304 chunks.
+- Verified evidence retrieved at rank 1: chunk 169, PDF page 75.
+- Supported answer: GAAP net income of $20,058 million.
+- PDF pages 80 and 4 also support this value.
+- Results also include related passages that do not answer the question.
+- Page 4 contains both GAAP and non-GAAP figures, requiring careful labeling.
+- This is one development question, not evidence of overall performance.
+- Earlier BM25 used whole pages, so this is not a controlled comparison.
