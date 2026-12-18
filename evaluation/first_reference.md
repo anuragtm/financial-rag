@@ -150,3 +150,19 @@ Other supporting pages may exist outside the inspected results.
 - Page 4 contains both GAAP and non-GAAP figures, requiring careful labeling.
 - This is one development question, not evidence of overall performance.
 - Earlier BM25 used whole pages, so this is not a controlled comparison.
+
+## BM25 vs. semantic search on the same chunks
+
+**Question:** What was Visa's net income in fiscal 2025?  
+**Verified answer:** $20,058 million, from the Consolidated Statements of Operations on PDF page 75.
+
+Both methods searched the same 304 chunks and returned five results.
+
+| Method | First supporting result | Hit@5 |
+|---|---|---:|
+| BM25 | No supporting passage in the top five | 0 |
+| BGE semantic search | Rank 1, chunk 169, PDF page 75 | 1 |
+
+BM25 ranked PDF page 103 second. The passage mentions consolidated net income, but its table reports assets by region. A system that copied a nearby dollar figure could answer with the wrong metric.
+
+This comparison covers one development question. The next evaluation should check several questions with verified answers and source pages.
